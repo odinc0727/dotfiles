@@ -1,6 +1,6 @@
 [user]
-	name = Gopher
-	email = gopher0727@gmail.com
+	name = odinc0727
+	email = odinc0727@gmail.com
 [core]
 	editor = vim
 	excludesFile = ~/.gitignore_global

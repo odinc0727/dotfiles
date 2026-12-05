@@ -8,25 +8,11 @@ path_prepend() {
 # Homebrew
 [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Go
-path_prepend "$HOME/go/bin"
+# User-installed tools (Go GOBIN, etc.)
+path_prepend "$HOME/.local/bin"
 
 # Cargo
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 path_prepend "$HOME/.cargo/bin"
-
-# .NET SDK
-if [[ -d /opt/homebrew/opt/dotnet/libexec ]]; then
-    export DOTNET_ROOT="/opt/homebrew/opt/dotnet/libexec"
-fi
-path_prepend "$HOME/.dotnet/tools"
-
-# LLVM
-if [[ -d /opt/homebrew/opt/llvm ]]; then
-    path_prepend "/opt/homebrew/opt/llvm/bin"
-    export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
-    export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
-    export CMAKE_PREFIX_PATH="/opt/homebrew/opt/llvm"
-fi
 
 unset -f path_prepend

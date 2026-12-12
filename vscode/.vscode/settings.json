@@ -1,9 +1,6 @@
 {
-    "cph.general.saveLocation": "",
-    "cph.general.menuChoices": "",
-    "cph.general.defaultLanguage": "",
-    "cph.language.cpp.Args": "",
-    "cph.language.python.Command": "",
+    "cph.general.defaultLanguage": "cpp",
+    "cph.language.cpp.Args": "-std=c++23 -Iinc",
     "cph.general.firstTime": false,
     "cph.general.autoShowJudge": false,
     "cph.general.useShortCodeForcesName": true,
@@ -12,10 +9,5 @@
         "build.buildFlags": [
             "-tags=wireinject"
         ]
-    },
-    "[python]": {
-        "editor.codeActionsOnSave": {
-            "source.fixAll.ruff": "explicit"
-        }
     }
 }

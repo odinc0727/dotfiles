@@ -8,7 +8,7 @@ usage: install.sh [options] <package>...
 
 packages:
   all      全部
-  zsh tmux git emacs vim ghostty yazi clangd
+  zsh tmux git emacs vim ghostty yazi codex
 
 options:
   -s, --symlink     使用软链接（默认硬链接）
@@ -46,7 +46,7 @@ fi
 
 for pkg in "${packages[@]}"; do
 	case $pkg in
-	all | zsh | tmux | git | emacs | vim | ghostty | yazi | clangd) ;;
+	all | zsh | tmux | git | emacs | vim | ghostty | yazi | codex) ;;
 	*)
 		printf 'unknown package: %s\n' "$pkg" >&2
 		usage >&2
@@ -192,13 +192,25 @@ for pkg in ghostty yazi; do
 	fi
 done
 
-# clangd 的用户级配置路径和平台有关。
-if selected clangd; then
-	clangd_dir=$HOME/.config/clangd
-	if [ "$(uname -s)" = Darwin ]; then
-		clangd_dir=$HOME/Library/Preferences/clangd
+# Codex 沿入口软链接定位仓库内的子文档。
+if selected codex; then
+	codex_src=$repo_root/codex/AGENTS.md
+	codex_dir=${CODEX_HOME:-$HOME/.codex}
+	codex_dst=$codex_dir/AGENTS.md
+	if [ "$codex_dir" -ef "$repo_root/codex" ]; then
+		warn "Codex home is the source directory: $codex_dir"
+		exit 1
 	fi
-	apply_file "$repo_root/clangd/config.yaml" "$clangd_dir/config.yaml"
+	if [ "$action" = install ]; then
+		if [ ! -f "$codex_src" ] || [ -d "$codex_dst" ]; then
+			warn "cannot link $codex_src to $codex_dst"
+			exit 1
+		fi
+		if [ -L "$codex_dst" ] && [ "$(readlink -- "$codex_dst")" != "$codex_src" ]; then
+			backup_file "$codex_dst"
+		fi
+	fi
+	link_type=symlink apply_file "$codex_src" "$codex_dst"
 fi
 
 # zsh 通过这个链接定位仓库里的插件。

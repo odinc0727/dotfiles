@@ -47,12 +47,3 @@ git add --renormalize . # 强制重新规范化
 git config --global core.excludesFile ~/.gitignore_global # 全局忽略
 ```
 
-## C++ / clangd
-
-`install.sh` 会把 `clangd/config.yaml` 链接到 `~/Library/Preferences/clangd/config.yaml`（其他平台为 `~/.config/clangd/config.yaml`）。
-
-`#include <bits/stdc++.h>` 是 GCC(libstdc++) 的私有头文件，macOS 自带的 Apple clang 和 Homebrew LLVM 都不提供。
-
-编译时 Apple clang(`g++`) 默认搜索 `/usr/local/include`，可以通过编译，但 Homebrew 的 clangd 不搜索该路径。
-
-如果以后改用 GCC（`brew install gcc`），要换成给 clangd 传 `--query-driver=/opt/homebrew/bin/g++-*`，并让项目使用 `-stdlib=libstdc++`。

@@ -102,7 +102,7 @@
         "prefix": "binaryfind",
         "scope": "cpp",
         "body": [
-            "auto check = [&](auto x) {",
+            "auto get = [&](auto x) {",
             "        $0",
             "        return true;",
             "};",
@@ -111,7 +111,7 @@
             "while (lo + 1 < hi) {",
             "        auto mid = std::midpoint(lo, hi);",
             "",
-            "        if (check(mid)) {",
+            "        if (get(mid)) {",
             "",
             "        } else {",
             "",
